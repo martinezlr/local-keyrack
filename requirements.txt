@@ -1,0 +1,4 @@
+customtkinter==6.0.0
+cryptography==51.0.1
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0

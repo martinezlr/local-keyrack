@@ -1,0 +1,48 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# local vaults and backups
+*.lpv
+*.lpvbackup
+*.sqlite
+*.sqlite3
+*.db
+*-journal
+*-wal
+*-shm
+
+# temporary files and logs
+*.tmp
+*.log
+
+# local secrets
+.env
+.env.*
+!.env.example
+
+# editors
+.vscode/
+.idea/
+
+# operating systems
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,42 @@
+name: LOCAL KEYRACK tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python 3.14 on Windows
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Install LOCAL KEYRACK
+        run: python -m pip install --no-deps -e .
+
+      - name: Check dependencies
+        run: python -m pip check
+
+      - name: Compile application
+        run: python -m compileall -q src/local_keyrack
+
+      - name: Run tests
+        run: python -m pytest -q
