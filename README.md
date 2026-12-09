@@ -32,6 +32,7 @@ It stores credentials locally using authenticated encryption. It does not requir
 - Spanish and English interface.
 - Automated test suite.
 - GitHub Actions continuous integration.
+- One-click Windows launcher using a `.bat` file.
 
 ## Technology
 
@@ -47,9 +48,71 @@ It stores credentials locally using authenticated encryption. It does not requir
 | Testing | pytest |
 | CI | GitHub Actions |
 
-## Cryptographic design
+## Quick Start (Windows)
 
-### Master password
+LOCAL KEYRACK includes a Windows launcher so you can start the application without opening VS Code or typing commands.
+
+### Requirements
+
+- Windows 11 64-bit.
+- Python 3.14 installed.
+
+### Start the application
+
+1. Download the repository using **Code → Download ZIP**.
+2. Extract the downloaded ZIP file.
+3. Open the extracted `local-keyrack` folder.
+4. Double-click `START LOCAL KEYRACK.bat`.
+
+On the first launch, the launcher automatically:
+
+- Creates a Python virtual environment.
+- Installs the required dependencies.
+- Installs LOCAL KEYRACK.
+- Starts the application.
+
+Subsequent launches reuse the existing environment and start the application directly.
+
+An Internet connection is required during the initial dependency installation. Python 3.14 must already be installed.
+
+You can also create a desktop shortcut to `START LOCAL KEYRACK.bat` for easier access.
+
+## Installation
+
+For manual installation, clone the repository:
+
+```powershell
+git clone https://github.com/martinezlr/local-keyrack.git
+cd local-keyrack
+```
+
+Create a virtual environment:
+
+```powershell
+py -3.14 -m venv .venv
+```
+
+Install runtime dependencies:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Install LOCAL KEYRACK:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --no-deps -e .
+```
+
+Run:
+
+```powershell
+.\.venv\Scripts\python.exe -m local_keyrack
+```
+
+## Cryptographic Design
+
+### Master Password
 
 The master password is never stored in the database or transmitted to a server.
 
@@ -63,7 +126,7 @@ Current default parameters:
 - Salt: 16 random bytes.
 - Derived key: 32 bytes.
 
-### Vault encryption
+### Vault Encryption
 
 The vault payload uses AES-256-GCM.
 
@@ -74,7 +137,7 @@ The vault payload uses AES-256-GCM.
 
 A new randomly generated nonce is used for each encryption operation.
 
-### Local storage
+### Local Storage
 
 SQLite acts as a local storage container, not as an entirely encrypted database.
 
@@ -117,50 +180,41 @@ LOCAL KEYRACK does not include:
 - Automatic breach checks.
 - Remote credential storage.
 
+The optional Pwned Passwords check contacts Have I Been Pwned only when explicitly requested.
+
 ## Requirements
 
 - Windows 11 64-bit.
 - Python 3.14.
-- Internet access only for the optional breach auditor.
-
-## Installation
-
-Clone the repository:
-
-    git clone https://github.com/martinezlr/local-keyrack.git
-    cd local-keyrack
-
-Create a virtual environment:
-
-    py -3.14 -m venv .venv
-
-Install dependencies:
-
-    .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-
-Install LOCAL KEYRACK:
-
-    .\.venv\Scripts\python.exe -m pip install --no-deps -e .
-
-Run:
-
-    .\.venv\Scripts\python.exe -m local_keyrack
+- Internet access for the initial dependency installation and optional breach checks.
 
 ## Tests
 
+Install development dependencies:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+```
+
 Check syntax:
 
-    .\.venv\Scripts\python.exe -m compileall -q .\src\local_keyrack
+```powershell
+.\.venv\Scripts\python.exe -m compileall -q src\local_keyrack
+```
 
 Run automated tests:
 
-    .\.venv\Scripts\python.exe -m pytest -q
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
 Check dependencies:
 
-    .\.venv\Scripts\python.exe -m pip check
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+```
 
-## Security limitations
+## Security Limitations
 
 LOCAL KEYRACK has not undergone an independent professional security audit.
 
@@ -186,7 +240,7 @@ See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Maintainer
 
-Project owner and maintainer: **@martinezlr**
+Project owner and maintainer: **[@martinezlr](https://github.com/martinezlr)**
 
 ---
 
@@ -214,6 +268,7 @@ Almacena credenciales localmente utilizando cifrado autenticado. No necesita cue
 - Interfaz en español e inglés.
 - Pruebas automatizadas.
 - Integración continua mediante GitHub Actions.
+- Lanzador de Windows para iniciar la aplicación con doble clic.
 
 ## Tecnologías
 
@@ -228,6 +283,68 @@ Almacena credenciales localmente utilizando cifrado autenticado. No necesita cue
 | Auditor de filtraciones | Have I Been Pwned |
 | Pruebas | pytest |
 | CI | GitHub Actions |
+
+## Inicio rápido (Windows)
+
+LOCAL KEYRACK incluye un lanzador para Windows que permite abrir la aplicación sin utilizar VS Code ni escribir comandos.
+
+### Requisitos
+
+- Windows 11 de 64 bits.
+- Python 3.14 instalado.
+
+### Iniciar la aplicación
+
+1. Descarga el repositorio mediante **Code → Download ZIP**.
+2. Extrae el archivo ZIP descargado.
+3. Abre la carpeta extraída `local-keyrack`.
+4. Haz doble clic en `START LOCAL KEYRACK.bat`.
+
+Durante el primer inicio, el lanzador automáticamente:
+
+- Crea un entorno virtual de Python.
+- Instala las dependencias necesarias.
+- Instala LOCAL KEYRACK.
+- Inicia la aplicación.
+
+En los siguientes inicios reutiliza el entorno existente y abre directamente la aplicación.
+
+Se necesita conexión a Internet durante la instalación inicial de las dependencias. Python 3.14 debe estar instalado previamente.
+
+También puedes crear un acceso directo en el escritorio al archivo `START LOCAL KEYRACK.bat` para abrirlo más fácilmente.
+
+## Instalación manual
+
+Para instalar manualmente, clona el repositorio:
+
+```powershell
+git clone https://github.com/martinezlr/local-keyrack.git
+cd local-keyrack
+```
+
+Crear un entorno virtual:
+
+```powershell
+py -3.14 -m venv .venv
+```
+
+Instalar las dependencias de ejecución:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Instalar LOCAL KEYRACK:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --no-deps -e .
+```
+
+Iniciar:
+
+```powershell
+.\.venv\Scripts\python.exe -m local_keyrack
+```
 
 ## Diseño criptográfico
 
@@ -299,48 +416,39 @@ LOCAL KEYRACK no incorpora:
 - Comprobaciones automáticas.
 - Almacenamiento remoto de credenciales.
 
+El servicio Pwned Passwords solo se consulta cuando el usuario solicita expresamente una comprobación.
+
 ## Requisitos
 
 - Windows 11 de 64 bits.
 - Python 3.14.
-- Conexión a Internet únicamente para el auditor opcional.
-
-## Instalación
-
-Clonar el repositorio:
-
-    git clone https://github.com/martinezlr/local-keyrack.git
-    cd local-keyrack
-
-Crear entorno virtual:
-
-    py -3.14 -m venv .venv
-
-Instalar dependencias:
-
-    .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-
-Instalar LOCAL KEYRACK:
-
-    .\.venv\Scripts\python.exe -m pip install --no-deps -e .
-
-Iniciar:
-
-    .\.venv\Scripts\python.exe -m local_keyrack
+- Conexión a Internet para la instalación inicial de dependencias y las comprobaciones opcionales de filtraciones.
 
 ## Pruebas
 
+Instalar dependencias de desarrollo:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+```
+
 Comprobar sintaxis:
 
-    .\.venv\Scripts\python.exe -m compileall -q .\src\local_keyrack
+```powershell
+.\.venv\Scripts\python.exe -m compileall -q src\local_keyrack
+```
 
 Ejecutar pruebas:
 
-    .\.venv\Scripts\python.exe -m pytest -q
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
 Comprobar dependencias:
 
-    .\.venv\Scripts\python.exe -m pip check
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+```
 
 ## Limitaciones de seguridad
 
@@ -368,4 +476,4 @@ Consulta [LICENSE](LICENSE) y [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Mantenimiento
 
-Propietario y mantenedor del proyecto: **@martinezlr**
+Propietario y mantenedor del proyecto: **[@martinezlr](https://github.com/martinezlr)**
